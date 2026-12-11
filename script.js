@@ -1,18 +1,18 @@
 /* Save Key */
-const SAVE_KEY = "potatoIncrementalSavev1.9.6";
+const SAVE_KEY = "potatoIncrementalSavev1.1";
 
 /* Game State */
 const game = {
-    potatoes: 0,
-    farmers: 0,
-    potatoPerClick: 1,
-    potatoesPerSecond: 0,
-    fertilizer: 0,
-    tractor: 0,
-    pesticide: 0,
-    hoe: 0,
-    potatoTier: 1,
-    autoHarvester: 0
+  potatoes: 0,
+  farmers: 0,
+  potatoPerClick: 1,
+  potatoesPerSecond: 0,
+  fertilizer: 0,
+  tractor: 0,
+  pesticide: 0,
+  hoe: 0,
+  potatoTier: 1,
+  autoHarvester: 0
 };
 /* More states */
 let isPressed = false
@@ -35,43 +35,70 @@ setInterval(() => {
 
 /* UpdateUI */
 function updateUI() {
+  // Resource values
   potatoText.textContent = `Potatoes: ${game.potatoes}`;
   clickvalue.textContent = `Potatoes per click: ${getClickValue()}`;
   secondvalue.textContent = `Potatoes per second: ${game.potatoPerSecond}`;
+
+  // Upgrade prices
   buyFarmer.textContent = `Buy Farmer (${getFarmerCost()} Potatoes)`;
   buyFertilizer.textContent = `Buy Fertilizer (${getFertilizerCost()} Potatoes)`;
   buyTractor.textContent = `Buy Tractor (${getTractorCost()} Potatoes)`;
   buyPesticide.textContent = `Buy Pesticide (${getPesticideCost()}) Potatoes`;
   buyautoHarvester.textContent = `Buy Auto Harvester (${getautoHarvesterCost()}) Potatos`;
+
+  // Tractor unlock
   if (game.farmers >= 30) {
     document.querySelector('.tractorbutton').style.visibility = 'visible';
-    }
+    document.querySelector('.tractorbutton').style.display = 'block'
+  }
+
+  // Hoe visibility
   if (game.hoe >= 1) {
-  document.querySelector('.hoe1').style.visibility = 'hidden';
-  document.querySelector('.hoe2').style.visibility = 'visible';
+    document.querySelector('.hoe1').style.visibility = 'hidden';
+    document.querySelector('.hoe1').style.display = 'none';
+    document.querySelector('.hoe2').style.visibility = 'visible';
   }
   if (game.hoe >= 2) {
-  document.querySelector('.hoe2').style.visibility = 'hidden';
-  document.querySelector('.hoe3').style.visibility = 'visible';
+    document.querySelector('.hoe2').style.visibility = 'hidden';
+    document.querySelector('.hoe2').style.display = 'none';
+    document.querySelector('.hoe3').style.visibility = 'visible';
   }
   if (game.hoe >= 3) {
-  document.querySelector('.hoe3').style.visibility = 'hidden';
+    document.querySelector('.hoe3').style.visibility = 'hidden';
+    document.querySelector('.hoe3').style.display = 'none';
   }
+
+  // Tier 4 hoe unlock
   if (game.fertilizer >= 50) {
-      if (game.hoe === 3) {
-  document.querySelector('.hoe4').style.visibility = 'visible';
-    }}
+    if (game.hoe === 3) {
+      document.querySelector('.hoe4').style.visibility = 'visible';
+    }
+  }
+  if (game.hoe >= 4) {
+    document.querySelector('.hoe4').style.visibility = 'hidden';
+    document.querySelector('.hoe4').style.display = 'none';
+  }
+
+  // Pesticide unlock
   if (game.fertilizer >= 20) {
-  document.querySelector('.pesticidebutton').style.visibility = 'visible';
+    document.querySelector('.pesticidebutton').style.visibility = 'visible';
+    document.querySelector('.pesticidebutton').style.display = 'block'
   }
-  //if (game.potatoTier < 2 && game.potatoes >= 100000) {
-  //  game.potatoTier = 2;
-  //}
-  //potatoImage.src = game.potatoTier >= 2 ? 'images/potato1.png' : 'images/potato1.png';
+
+  // Potato tier
+  if (game.potatoes >= 100000) {
+    game.potatoTier = 2;
+  }
+  potatoImage.src = game.potatoTier >= 2 ? 'images/potato1.png' : 'images/potato1.png';
+
+  // Auto Harvester unlock
   if (game.farmers >= 50) {
-    document.querySelector('.autoHarvesterbutton').style.visibility = 'visible';
+    document.querySelector('.autoHarvester').style.visibility = 'visible';
+    document.querySelector('.autoHarvester').style.display = 'block'
   }
-  // Upgrade Counts //
+
+  // Upgrade counts
   farmerCount.textContent = `Farmers: ${game.farmers}`;
   fertilizerCount.textContent = `Fertilizers: ${game.fertilizer}`;
   tractorCount.textContent = `Tractors: ${game.tractor}`;
@@ -108,45 +135,45 @@ const buyHoe4 = el("buyHoe4");
 
 /* Functions */
 function getClickValue() {
-    let value = game.potatoPerClick;
+  let value = game.potatoPerClick;
 
-    /* Base Upgrades */
-    value += game.fertilizer;
-    value += (game.pesticide *3);
-    /* Doubling Tripling etc. (must be at end) */
-    if (game.hoe >= 4) {value *= 3};
-    return value
+  /* Base Upgrades */
+  value += game.fertilizer;
+  value += (game.pesticide * 3);
+  /* Doubling Tripling etc. (must be at end) */
+  if (game.hoe >= 4) { value *= 3 };
+  return value
 }
 
 function clickPotato() {
-   
+
   game.potatoes += getClickValue();
 
-    console.log("Ui Updated. Total Potatoes: " + game.potatoes);
+  console.log("Ui Updated. Total Potatoes: " + game.potatoes);
 
 
-    updateUI();
+  updateUI();
 };
 
 function potatoesPerSecond() {
   let value = 0;
 
-    /* Base Upgrades */
-    value += game.farmers;
-    value += (game.tractor * 3);
-    value += (game.autoHarvester * getClickValue());
-    /* Doubling Tripling etc. (must be at end) */
-    if (game.hoe >= 4) { value *= 3; }
-    game.potatoPerSecond = value;
-    return value;
+  /* Base Upgrades */
+  value += game.farmers;
+  value += (game.tractor * 3);
+  value += (game.autoHarvester * getClickValue());
+  /* Doubling Tripling etc. (must be at end) */
+  if (game.hoe >= 4) { value *= 3; }
+  game.potatoPerSecond = value;
+  return value;
 };
 
 function getFarmerCost() {
-    return 10 + game.farmers * 10;
+  return 10 + game.farmers * 10;
 };
 
 function getFertilizerCost() {
-    return 40 + game.fertilizer * 30
+  return 40 + game.fertilizer * 30
 };
 
 function getTractorCost() {
@@ -162,17 +189,17 @@ function getautoHarvesterCost() {
 }
 
 function buyFarmerfunc() {
-      const cost = getFarmerCost();
-    if (game.potatoes < cost) return;
+  const cost = getFarmerCost();
+  if (game.potatoes < cost) return;
 
-    game.potatoes -= cost;
-    game.farmers += 1;
-    console.log("Ui Updated. Farmer Bought, Total Farmers: " + game.farmers);
-    updateUI();
+  game.potatoes -= cost;
+  game.farmers += 1;
+  console.log("Ui Updated. Farmer Bought, Total Farmers: " + game.farmers);
+  updateUI();
 };
 
 function buyFertilizerfunc() {
-    const cost = getFertilizerCost();
+  const cost = getFertilizerCost();
   if (game.potatoes < cost) return;
 
   game.potatoes -= cost;
@@ -182,14 +209,14 @@ function buyFertilizerfunc() {
 };
 
 function buyTractorfunc() {
-    const cost = getTractorCost();
-    if (game.farmers < 30) return;
-    if (game.potatoes < cost) return;
+  const cost = getTractorCost();
+  if (game.farmers < 30) return;
+  if (game.potatoes < cost) return;
 
-    game.potatoes -= cost;
-    game.tractor += 1;
+  game.potatoes -= cost;
+  game.tractor += 1;
   console.log("Ui Updated. Tractor Bought, Total Tractors: " + game.tractor);
-    updateUI();
+  updateUI();
 };
 
 function buyPesticidefunc() {
@@ -213,6 +240,54 @@ function buyautoHarvesterfunc() {
   updateUI();
 }
 
+function buyHoefunc(tier) {
+  const requestedTier = tier ?? game.hoe + 1;
+
+  // Hoes must be bought in sequence.
+  if (requestedTier !== game.hoe + 1) return;
+
+  let cost;
+  let clickIncrease = 0;
+
+  switch (requestedTier) {
+    case 1:
+      cost = 500;
+      clickIncrease = 3;
+      document.querySelector('.hoe1').style.display = 'none';
+      document.querySelector('.hoe2').style.display = 'block';
+      break;
+    case 2:
+      cost = 2500;
+      clickIncrease = 6;
+      document.querySelector('.hoe2').style.display = 'none';
+      document.querySelector('.hoe3').style.display = 'block';
+      break;
+    case 3:
+      cost = 7500;
+      clickIncrease = 10;
+      document.querySelector('.hoe3').style.display = 'none';
+      document.querySelector('.hoe4').style.display = 'block';
+      break;
+    case 4:
+      cost = 50000;
+      if (game.fertilizer < 50) return;
+      document.querySelector('.hoe4').style.display = 'none';
+      document.querySelector('.hoe5').style.display = 'block';
+      break;
+    default:
+      return;
+  }
+
+  if (game.potatoes < cost) return;
+
+  game.potatoes -= cost;
+  game.potatoPerClick += clickIncrease;
+  game.hoe = requestedTier;
+  console.log(`Tier ${requestedTier} hoe unlocked.`);
+  updateUI();
+};
+
+
 /* Events */
 potatoButton.addEventListener("click", () => {
   clickPotato();
@@ -232,94 +307,95 @@ buyTractor.addEventListener("click", () => {
 
 buyPesticide.addEventListener("click", () => {
   buyPesticidefunc();
-})
+});
+
+buyautoHarvester.addEventListener("click", () => {
+  buyautoHarvesterfunc();
+});
 
 buyHoe1.addEventListener("click", () => {
-  const cost = 500 ;
-  if (game.potatoes < cost) return;
-
-  game.potatoes -= cost;
-  game.potatoPerClick += 3;
-  game.hoe += 1
-  console.log("Tier 1 hoe unlocked.");
-  updateUI();
-  document.querySelector('.hoe1').style.visibility = 'hidden';
-  document.querySelector('.hoe2').style.visibility = 'visible';
+  buyHoefunc(1);
 });
 
 buyHoe2.addEventListener("click", () => {
-  const cost = 2500 ;
-  if (game.potatoes < cost) return;
-
-  game.potatoes -= cost;
-  game.potatoPerClick += 6;
-  game.hoe += 1
-  console.log("Tier 2 hoe unlocked.");
-  updateUI();
-  document.querySelector('.hoe2').style.visibility = 'hidden';
-  document.querySelector('.hoe3').style.visibility = 'visible';
+  buyHoefunc(2);
 });
 
 buyHoe3.addEventListener("click", () => {
-    const cost = 7500 ;
-    if (game.potatoes < cost) return;
-    
-    game.potatoes -= cost;
-    game.potatoPerClick += 10;
-    game.hoe += 1
-    console.log("Tier 3 hoe unlocked.");
-    updateUI();
-    document.querySelector('.hoe3').style.visibility = 'hidden';
-})
-buyHoe4.addEventListener("click", () => {
-    const cost = 50000 ;
-    if (game.potatoes < cost) return;
+  buyHoefunc(3);
+});
 
-    game.potatoes -= cost;
-    game.hoe += 1
-    console.log("Tier 4 hoe unlocked.");
-    updateUI();
-    document.querySelector('.hoe4').style.visibility = 'hidden';
+buyHoe4.addEventListener("click", () => {
+  buyHoefunc(4);
 })
 
 // =====================
 //        Keybinds
 // =====================
-/* Stops spam holding enter to click (fixes insane farming of tubers) */ 
+/* Stops spam holding enter to click (fixes insane farming of tubers) */
 document.addEventListener("keydown", (e) => {
-    switch (e.key) {
-        case "Enter":
-            e.preventDefault();
-            break;
-/* Actually keybinds (unconfigurable currently) */
-        case "1":
-            buyFarmerfunc();
-            break;
-        case "2":
-            buyFertilizerfunc();
-            break;
-        case "3":
-            buyTractorfunc();
-            break;
-        case "4":
-            buyPesticidefunc();
-            break;
-        case " ":
-            if (!isPressed) {
-                isPressed = true;
-                clickPotato();
-            }
-            break;
-    }
+  switch (e.key) {
+    case "Enter":
+      e.preventDefault();
+      break;
+    /* Actually keybinds (unconfigurable currently) */
+    case "1":
+      buyFarmerfunc();
+      break;
+    case "2":
+      buyFertilizerfunc();
+      break;
+    case "3":
+      buyTractorfunc();
+      break;
+    case "4":
+      buyPesticidefunc();
+      break;
+    case " ":
+      if (!isPressed) {
+        isPressed = true;
+        clickPotato();
+      }
+      break;
+    case "5":
+      buyHoefunc();
+      break;
+  }
 });
 
 document.addEventListener("keyup", (e) => {
-    if (e.key === " ") {
-        isPressed = false;
-    }
+  if (e.key === " ") {
+    isPressed = false;
+  }
 
 });
 
+// ================
+// Console Commands
+// ================
+Object.defineProperty(window, 'resetSave', {
+  get() {
+    const answer = prompt('Are you sure you want to reset your save? (y/n)');
+    if (answer && answer.trim().toLowerCase() === 'y') {
+      localStorage.clear();
+      location.reload();
+    } else {
+      return 'Reset cancelled.';
+    }
+  }
+});
+
+Object.defineProperty(window, 'potatoGive', {
+  get() {
+    const answer = prompt('Are you sure you want to cheat in potatoes? (y/n)');
+    if (answer && answer.trim().toLowerCase() === 'y') {
+      game.potatoes += 999999999;
+      console.log('Cheater.')
+    } else {
+      return 'Cheat Forgiven.';
+    }
+  }
+});
 
 
 
@@ -330,7 +406,7 @@ setInterval(() => {
   updateUI();
 }, 1000);
 
-setInterval;(() => {
+setInterval(() => {
   updateUI();
 }, 50);
 

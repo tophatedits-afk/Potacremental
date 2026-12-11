@@ -3,21 +3,27 @@
 }
 .hoe2 {
     visibility: hidden;
+    display: none;
 }
 .hoe3 {
     visibility: hidden;
+    display: none;
 }
 .hoe4 {
     visibility: hidden;
+    display: none;
 }
 .tractorbutton {
     visibility: hidden;
+    display: none;
 }
 .pesticidebutton {
     visibility: hidden;
+    display: none;
 }
 .autoHarvester {
     visibility: hidden;
+    display: none;
 }
 #game-title {
     text-align: center;
@@ -62,6 +68,8 @@ button {
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+    outline: none;
+
 }
 button:hover {
     background-color: darkgoldenrod;
